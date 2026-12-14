@@ -61,7 +61,7 @@ def canvas(w, h):
     return fig, ax
 
 
-def cell(ax, x, y, cw, ch, v, bad=False, annotate=True, fs=6.2, pad=0.02, r=0.04):
+def cell(ax, x, y, cw, ch, v, bad=False, annotate=True, fs=6.2, pad=0.02, r=0.04, lw=1.4):
     if np.isnan(v):
         ax.text(x + cw / 2, y + ch / 2, "–", ha="center", va="center", color=MUTED, fontsize=fs)
         return
@@ -69,7 +69,7 @@ def cell(ax, x, y, cw, ch, v, bad=False, annotate=True, fs=6.2, pad=0.02, r=0.04
     ax.add_patch(FancyBboxPatch((x + pad, y + pad), cw - 2 * pad, ch - 2 * pad, fc=RAMP(v), ec="none", **box))
     if bad:
         ax.add_patch(FancyBboxPatch((x + pad, y + pad), cw - 2 * pad, ch - 2 * pad, fc="none",
-                                    ec=ACCENT, lw=1.4, zorder=5, **box))
+                                    ec=ACCENT, lw=lw, zorder=5, **box))
     if annotate and (0 < v < 1 or bad):
         ax.text(x + cw / 2, y + ch / 2 + 0.004, f"{v:.0%}", ha="center", va="center", fontsize=fs,
                 color="white" if v >= 0.55 else INK, fontweight="bold" if bad else "normal", zorder=6)
@@ -147,12 +147,12 @@ def fig1(scores, out):
     d = scores.copy()
     d["agree"] = d.flagged == d.truth
 
-    cw, ch, gap_s = 0.45, 0.25, 0.07
-    x_scen, x_row, x_g1, x_c1, x_g2 = 0.05, 1.22, 2.18, 2.38, 4.45
-    x_c2 = x_g2 + 0.22
-    y0 = 0.98 + TOP
+    cw, ch, gap_s = 0.41, 0.125, 0.045
+    x_scen, x_row, x_g1, x_c1, x_g2 = 0.05, 1.22, 2.12, 2.30, 4.12
+    x_c2 = x_g2 + 0.20
+    y0 = 0.74 + TOP
     nrows = sum(len(r) for _, r in SCEN)
-    H = y0 + nrows * ch + (len(SCEN) - 1) * gap_s + 0.52
+    H = y0 + nrows * ch + (len(SCEN) - 1) * gap_s + 0.44
     W = x_c2 + 5 * cw + 0.08
     fig, ax = canvas(W, H)
     header(ax, W, "Controlled scenarios")
@@ -178,7 +178,7 @@ def fig1(scores, out):
             else:
                 groups.append([LAYER[m], j, j])
         for lab, j0, j1 in groups:
-            bracket(ax, xc + j0 * cw, xc + (j1 + 1) * cw, y0 - 0.5, lab)
+            bracket(ax, xc + j0 * cw, xc + (j1 + 1) * cw, y0 - 0.35, lab)
         for j, m in enumerate(methods):
             ax.text(xc + j * cw + cw / 2, y0 - 0.05, TWO[m], ha="center", va="bottom", fontsize=6.0,
                     color=INK, linespacing=1.05)
@@ -191,26 +191,27 @@ def fig1(scores, out):
                 key = set(sel)
                 sub = sub[np.array([(s, g) in key for s, g in zip(sub.scenario, sub.group)]) & ~sub.is_noise.values]
             assert sub.truth.nunique() <= 1, (rl, q, "merged rows disagree on truth")
-            truth_dot(ax, xg, yy + ch / 2, bool(sub.truth.iloc[0]))
+            truth_dot(ax, xg, yy + ch / 2, bool(sub.truth.iloc[0]), ms=3.0)
             for j, m in enumerate(methods):
                 s = sub[sub.method == m]
                 v = s.flagged.mean() if len(s) else np.nan
-                cell(ax, xc + j * cw, yy, cw, ch, v, bad=bool(len(s) and s.agree.mean() < 0.5))
+                cell(ax, xc + j * cw, yy, cw, ch, v, bad=bool(len(s) and s.agree.mean() < 0.5),
+                     fs=5.4, pad=0.012, r=0.025, lw=1.1)
 
     # row labels and scenario separators
     k = 0
     for si, (sname, rows) in enumerate(SCEN):
         y_first = ys[k]
-        ax.text(x_scen, y_first + ch / 2, sname, ha="left", va="center", fontsize=6.6, fontweight="bold", color=INK)
+        ax.text(x_scen, y_first + ch / 2, sname, ha="left", va="center", fontsize=6.4, fontweight="bold", color=INK)
         for rl, _ in rows:
-            ax.text(x_row, ys[k] + ch / 2, rl, ha="left", va="center", fontsize=6.3, color=INK if len(rows) > 1 or True else MUTED)
+            ax.text(x_row, ys[k] + ch / 2, rl, ha="left", va="center", fontsize=6.0, color=INK if len(rows) > 1 or True else MUTED)
             k += 1
         if si < len(SCEN) - 1:
             yl = ys[k - 1] + ch + gap_s / 2
             ax.plot([x_scen, W - 0.05], [yl, yl], color=HAIR, lw=0.6)
 
     # legend
-    ly = H - 0.40
+    ly = H - 0.34
     xe = gradient_legend(ax, x_scen, ly) + 0.32
     legend_items(ax, xe, ly + 0.045, [("dot", True, "Should be flagged"), ("dot", False, "Should not be flagged"),
                                       ("box", None, "Most seeds disagree with truth")])
