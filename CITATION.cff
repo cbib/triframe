@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it using the metadata below.
+type: software
+title: "triframe: three-layer interpretability for models with named feature groups"
+version: 0.1.0
+license: MIT
+repository-code: https://github.com/cbib/triframe
+authors:
+  - family-names: Georges
+    given-names: Mikaël
+    affiliation: "IBGC, CNRS UMR 5095, and Bordeaux Bioinformatics Center, University of Bordeaux, France"
+  - family-names: Garcia-Ruano
+    given-names: Daniel
+    affiliation: "IBGC, CNRS UMR 5095, Bordeaux, France"
+  - family-names: Mohanty
+    given-names: Saswat K.
+    affiliation: "Huck Institutes of the Life Sciences and Department of Biology, Penn State University, USA"
+  - family-names: Makova
+    given-names: Kateryna D.
+    affiliation: "Department of Biology and Center for Medical Genomics, Penn State University, USA"
+  - family-names: Chalopin
+    given-names: Domitille
+    affiliation: "IBGC, CNRS UMR 5095, and ImmunoConcEpT, CNRS UMR 5164, University of Bordeaux, France"
+  - family-names: Nikolski
+    given-names: Macha
+    affiliation: "IBGC, CNRS UMR 5095, and Bordeaux Bioinformatics Center, University of Bordeaux, France"
+references:
+  - type: dataset
+    title: "β-LNC and triframe: data, trained models and results (GENCODE v47 and v49)"
+    doi: 10.5281/zenodo.25232416
+    authors:
+      - family-names: Georges
+        given-names: Mikaël

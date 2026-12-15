@@ -1,0 +1,46 @@
+{
+  "title": "triframe: three-layer interpretability for models with named feature groups",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Georges, Mikaël",
+      "affiliation": "IBGC, CNRS UMR 5095, and Bordeaux Bioinformatics Center, University of Bordeaux, France"
+    },
+    {
+      "name": "Garcia-Ruano, Daniel",
+      "affiliation": "IBGC, CNRS UMR 5095, Bordeaux, France"
+    },
+    {
+      "name": "Mohanty, Saswat K.",
+      "affiliation": "Huck Institutes of the Life Sciences and Department of Biology, Penn State University, USA"
+    },
+    {
+      "name": "Makova, Kateryna D.",
+      "affiliation": "Department of Biology and Center for Medical Genomics, Penn State University, USA"
+    },
+    {
+      "name": "Chalopin, Domitille",
+      "affiliation": "IBGC, CNRS UMR 5095, and ImmunoConcEpT, CNRS UMR 5164, University of Bordeaux, France"
+    },
+    {
+      "name": "Nikolski, Macha",
+      "affiliation": "IBGC, CNRS UMR 5095, and Bordeaux Bioinformatics Center, University of Bordeaux, France"
+    }
+  ],
+  "keywords": [
+    "interpretability",
+    "model auditing",
+    "activation patching",
+    "feature groups",
+    "long non-coding RNA"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25232416",
+      "relation": "isSupplementedBy",
+      "scheme": "doi",
+      "resource_type": "dataset"
+    }
+  ]
+}
