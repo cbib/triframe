@@ -11,6 +11,11 @@ requires-python = ">=3.9"
 license = { text = "MIT" }
 authors = [
     { name = "Mikaël Georges" },
+    { name = "Daniel Garcia-Ruano" },
+    { name = "Saswat K. Mohanty" },
+    { name = "Kateryna D. Makova" },
+    { name = "Domitille Chalopin" },
+    { name = "Macha Nikolski" },
 ]
 keywords = [
     "interpretability", "causal-inference", "explainable-ai"

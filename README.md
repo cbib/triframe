@@ -145,8 +145,8 @@ Tests, results and every command to reproduce them are in
 ## Origin, development, citation
 
 triframe is the domain-independent core of the analysis in a lncRNA/mRNA
-classifier, [β-LNC](https://github.com/cbib/beta_vae_lnclassifier) (manuscript in preparation),
-which is its case study. That repository holds the data pipeline and the checks that triframe,
+classifier, [β-LNC](https://github.com/cbib/beta_vae_lnclassifier), which is the case study of the
+paper "triframe: an interpretable AI framework for identifying the features that shape genomic predictions". That repository holds the data pipeline and the checks that triframe,
 driven through an independent adapter, reproduces the β-LNC results (`analysis/triframe/`,
 `scripts/triframe_equivalence.sh`).
 
@@ -154,5 +154,5 @@ driven through an independent adapter, reproduces the β-LNC results (`analysis/
 pip install -e ".[dev]" && pytest tests/ -v
 ```
 
-Citation details will be added with the manuscript. Released under the MIT
+To cite triframe, use GitHub's "Cite this repository" button (`CITATION.cff`) together with the paper and the data record, [10.5281/zenodo.25232416](https://doi.org/10.5281/zenodo.25232416). Released under the MIT
 licence (see `LICENSE`).
