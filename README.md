@@ -1,5 +1,7 @@
 # triframe
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25333172.svg)](https://doi.org/10.5281/zenodo.25333172)
+
 **Which groups of input features does a trained model actually rely on, and
 can you show it?**
 
@@ -154,5 +156,4 @@ driven through an independent adapter, reproduces the β-LNC results (`analysis/
 pip install -e ".[dev]" && pytest tests/ -v
 ```
 
-To cite triframe, use GitHub's "Cite this repository" button (`CITATION.cff`) together with the paper and the data record, [10.5281/zenodo.25232416](https://doi.org/10.5281/zenodo.25232416). Released under the MIT
-licence (see `LICENSE`).
+To cite triframe, use GitHub's "Cite this repository" button (`CITATION.cff`) together with the paper. Archived releases: triframe v0.1.0, [10.5281/zenodo.25333172](https://doi.org/10.5281/zenodo.25333172); β-LNC v3.0.0, [10.5281/zenodo.25381026](https://doi.org/10.5281/zenodo.25381026); data, models and results, [10.5281/zenodo.25232416](https://doi.org/10.5281/zenodo.25232416). Released under the MIT licence (see `LICENSE`).

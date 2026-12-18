@@ -3,6 +3,7 @@ message: If you use this software, please cite it using the metadata below.
 type: software
 title: "triframe: three-layer interpretability for models with named feature groups"
 version: 0.1.0
+doi: 10.5281/zenodo.25333172
 license: MIT
 repository-code: https://github.com/cbib/triframe
 authors:
